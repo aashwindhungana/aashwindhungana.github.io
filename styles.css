@@ -213,7 +213,9 @@ button { font: inherit; color: inherit; }
   position: absolute; inset: -0.03em -0.05em;
   background: var(--accent);
   transform-origin: 0% 50%;
+  z-index: 0;
 }
+.hero__name .hl .char { position: relative; z-index: 1; }
 .char { display: inline-block; will-change: transform; }
 
 .hero__bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
