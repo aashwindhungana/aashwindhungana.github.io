@@ -5,20 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aashwin Dhungana — Student Portfolio · CVM Secondary School</title>
   <meta name="description" content="The personal portfolio of Aashwin Dhungana, a Grade 9 student at CVM Secondary School in Gatthaghar, Kathmandu — interested in technology, curiosity and creative projects." />
-  <link rel="canonical" href="https://aashwindhungana.github.io/" />
+  <meta name="author" content="Aashwin Dhungana" />
+  <link rel="canonical" href="https://aashwin-portfolio.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Aashwin Dhungana" />
   <meta property="og:title" content="Aashwin Dhungana — Student Portfolio" />
   <meta property="og:description" content="Grade 9 student at CVM Secondary School, Gatthaghar, Kathmandu — curious about technology and always making something." />
-  <meta property="og:url" content="https://aashwindhungana.github.io/" />
-  <meta property="og:image" content="https://aashwindhungana.github.io/assets/share-card.png" />
+  <meta property="og:url" content="https://aashwin-portfolio.vercel.app/" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:image" content="https://aashwin-portfolio.vercel.app/assets/share-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Aashwin Dhungana — Student by day. Creative in progress." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Aashwin Dhungana — Student Portfolio" />
   <meta name="twitter:description" content="Grade 9 student at CVM Secondary School, Gatthaghar, Kathmandu — curious about technology and always making something." />
-  <meta name="twitter:image" content="https://aashwindhungana.github.io/assets/share-card.png" />
+  <meta name="twitter:image" content="https://aashwin-portfolio.vercel.app/assets/share-card.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Aashwin Dhungana",
+    "url": "https://aashwin-portfolio.vercel.app/",
+    "image": "https://aashwin-portfolio.vercel.app/assets/share-card.png",
+    "description": "Grade 9 student at CVM Secondary School, Gatthaghar, Kathmandu, Nepal — curious about technology and always making something.",
+    "email": "mailto:aspect.homosapien@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Kathmandu",
+      "addressCountry": "NP"
+    },
+    "affiliation": {
+      "@type": "School",
+      "name": "CVM Secondary School",
+      "url": "https://www.cvmschool.edu.np/"
+    }
+  }
+  </script>
   <meta name="theme-color" content="#f4f1e8" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,8 +55,8 @@
       document.documentElement.dataset.theme = t;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=2" />
-  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,11 +77,17 @@
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary">
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#toolkit">Toolkit</a>
-        <a class="nav-link" href="#work">Work</a>
-        <a class="nav-link" href="#education">Education</a>
-        <a class="nav-cta" href="#contact">Contact <span aria-hidden="true">→</span></a>
+        <div class="nav-panel-links">
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#toolkit">Toolkit</a>
+          <a class="nav-link" href="#work">Work</a>
+          <a class="nav-link" href="#education">Education</a>
+          <a class="nav-cta" href="#contact">Contact <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="nav-panel-meta">
+          <p>CVM Secondary School · Gatthaghar, Kathmandu</p>
+          <a href="mailto:aspect.homosapien@gmail.com">aspect.homosapien@gmail.com</a>
+        </div>
       </nav>
 
       <div class="nav-actions">
