@@ -1,323 +1,517 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Aashwin Dhungana — Portfolio</title>
-  <meta name="description" content="Aashwin Dhungana, a Grade 9 student at CVM Secondary School in Kathmandu, Nepal. Building real things with code and testing what AI is actually good for — from this portfolio to the Young Scientists Summit." />
-  <meta name="author" content="Aashwin Dhungana" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aashwin Dhungana — Student Portfolio · CVM Secondary School</title>
+  <meta name="description" content="The personal portfolio of Aashwin Dhungana, a Grade 9 student at CVM Secondary School in Gatthaghar, Kathmandu — interested in technology, curiosity and creative projects." />
   <link rel="canonical" href="https://aashwindhungana.github.io/" />
-  <meta name="theme-color" content="#f2f0ea" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Aashwin Dhungana" />
+  <meta property="og:title" content="Aashwin Dhungana — Student Portfolio" />
+  <meta property="og:description" content="Grade 9 student at CVM Secondary School, Gatthaghar, Kathmandu — curious about technology and always making something." />
   <meta property="og:url" content="https://aashwindhungana.github.io/" />
-  <meta property="og:title" content="Aashwin Dhungana — Portfolio" />
-  <meta property="og:description" content="Grade 9 student at CVM Secondary School. Building real things with code and testing what AI is actually good for." />
   <meta property="og:image" content="https://aashwindhungana.github.io/assets/share-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Aashwin Dhungana — Grade 9 student builder" />
+  <meta property="og:image:alt" content="Aashwin Dhungana — Student by day. Creative in progress." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Aashwin Dhungana — Portfolio" />
-  <meta name="twitter:description" content="Grade 9 student at CVM Secondary School. Building real things with code and testing what AI is actually good for." />
+  <meta name="twitter:title" content="Aashwin Dhungana — Student Portfolio" />
+  <meta name="twitter:description" content="Grade 9 student at CVM Secondary School, Gatthaghar, Kathmandu — curious about technology and always making something." />
   <meta name="twitter:image" content="https://aashwindhungana.github.io/assets/share-card.png" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f4f1e8" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <script>
-    document.documentElement.classList.add('js');
-    setTimeout(function () { if (!window.__siteReady) document.documentElement.classList.remove('js'); }, 4000);
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("portfolio-theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://aashwindhungana.github.io/#person",
-        "name": "Aashwin Dhungana",
-        "url": "https://aashwindhungana.github.io/",
-        "image": "https://aashwindhungana.github.io/assets/share-card.png",
-        "jobTitle": "Student builder",
-        "description": "Grade 9 student at CVM Secondary School, Kathmandu, Nepal. Builder of this portfolio and young researcher at the Young Scientists Summit.",
-        "nationality": { "@type": "Country", "name": "Nepal" },
-        "homeLocation": { "@type": "Place", "name": "Kathmandu, Nepal" },
-        "knowsAbout": ["Artificial intelligence", "Computer science", "Science", "Young scientists"],
-        "subjectOf": {
-          "@type": "NewsArticle",
-          "headline": "Young Scientists Summit study",
-          "url": "https://aashwindhungana.github.io/"
-        }
-      },
-      {
-        "@type": "WebSite",
-        "url": "https://aashwindhungana.github.io/",
-        "name": "Aashwin Dhungana"
-      }
-    ]
-  }
-  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <!-- Loader -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <span class="loader__name">Aashwin Dhungana</span>
-      <span class="loader__count" id="loaderCount">0</span>
-    </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-blob ambient-blob--one"></div>
+    <div class="ambient-blob ambient-blob--two"></div>
+    <div class="ambient-glow"></div>
+    <div class="ambient-ripples"></div>
   </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
-  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Aashwin Dhungana — back to top">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">Aashwin Dhungana</span>
+      </a>
 
-  <!-- Cursor -->
-  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#toolkit">Toolkit</a>
+        <a class="nav-link" href="#work">Work</a>
+        <a class="nav-link" href="#education">Education</a>
+        <a class="nav-cta" href="#contact">Contact <span aria-hidden="true">→</span></a>
+      </nav>
 
-  <header class="nav" id="nav">
-    <a href="#top" class="nav__brand" data-scroll>Aashwin Dhungana</a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#work" data-scroll class="u-link">Work</a>
-      <a href="#journey" data-scroll class="u-link">Journey</a>
-      <a href="#lab" data-scroll class="u-link">Lab</a>
-      <a href="#contact" data-scroll class="u-link">Contact</a>
-    </nav>
-    <a href="#contact" data-scroll class="nav__cta pill" data-magnetic>
-      <span class="roll"><span>Say hello</span><span aria-hidden="true">Say hello</span></span>
-    </a>
-    <button class="nav__menu" id="menuBtn" aria-expanded="false" aria-controls="menu">
-      <span class="nav__menu-label">Menu</span>
-    </button>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" />
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.8 6.8 0 0 0 9.9 9.9Z" />
+          </svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <div class="menu" id="menu" aria-hidden="true">
-    <nav class="menu__links" aria-label="Mobile">
-      <a href="#work" data-scroll><span>Work</span></a>
-      <a href="#journey" data-scroll><span>Journey</span></a>
-      <a href="#lab" data-scroll><span>Lab</span></a>
-      <a href="#contact" data-scroll><span>Contact</span></a>
-    </nav>
-    <div class="menu__foot">
-      <a href="mailto:aspect.homosapien@gmail.com">Email</a>
-    </div>
-  </div>
-
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="hero__top">
-        <p>Portfolio<br /><span class="muted">Student builder · CVM Secondary School</span></p>
-        <p class="hero__time">Kathmandu, Nepal<br /><span class="muted" id="ktmTime">--:--</span></p>
-      </div>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow reveal" style="--i:0">
+            <span class="status-dot" aria-hidden="true"></span>
+            CVM Secondary School · Gatthaghar, Kathmandu
+          </p>
 
-      <h1 class="hero__name" aria-label="Aashwin Dhungana">
-        <span class="line" data-split>Aashwin</span>
-        <span class="line line--right" data-split><span class="hl">Dhungana<span class="hl__bg" aria-hidden="true"></span></span></span>
-      </h1>
+          <h1 class="hero-title" id="hero-title">
+            <span class="title-line"><span class="title-inner">Student by day.</span></span>
+            <span class="title-line"><span class="title-inner"><span class="serif-accent">Creative</span> in progress.</span></span>
+          </h1>
 
-      <div class="hero__bottom">
-        <p class="hero__intro fade-up">
-          I'm a Grade 9 student at CVM Secondary School, building small tools with code and testing what AI is actually good for — one honest experiment at a time.
-        </p>
-        <a href="#about" data-scroll class="hero__scroll fade-up" aria-label="Scroll down">
-          <span>Scroll</span>
-          <span class="hero__scroll-line"></span>
-        </a>
-      </div>
-    </section>
+          <p class="hero-lead reveal" style="--i:2">
+            I'm <strong>Aashwin Dhungana</strong>, a Grade 9 student at
+            <strong>CVM Secondary School</strong> in Kathmandu. I like good questions
+            and turning ideas into things I can actually make.
+          </p>
 
-    <!-- STATEMENT -->
-    <section class="statement" id="about">
-      <div class="wrap">
-        <p class="label">About</p>
-        <p class="statement__text" data-words>
-          I started curious, taught myself to build, and now I test what AI can and can't do — from a Grade 9 classroom to a national science summit — while shipping small tools of my own.
-        </p>
-
-        <dl class="numbers">
-          <div class="numbers__item">
-            <dd><span data-count="0">0</span></dd>
-            <dt>frameworks used to build this portfolio</dt>
+          <div class="hero-actions reveal" style="--i:3">
+            <a class="btn btn--primary" href="#work">Explore my work <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#contact">Get in touch</a>
           </div>
-          <div class="numbers__item">
-            <dd><span data-count="1">1</span></dd>
-            <dt>real study at the Young Scientists Summit</dt>
-          </div>
-          <div class="numbers__item">
-            <dd><span data-count="9">9</span></dd>
-            <dt>grade he's in while building all this</dt>
-          </div>
-        </dl>
-      </div>
-    </section>
 
-    <!-- MARQUEE -->
-    <section class="marquee" aria-label="Lab notes">
-      <div class="marquee__track" id="marquee">
-        <div class="marquee__group">
-          <span>Build</span><span class="marquee__dot"></span>
-          <span>Test</span><span class="marquee__dot"></span>
-          <span>Break</span><span class="marquee__dot"></span>
-          <span>Learn</span><span class="marquee__dot"></span>
-          <span>Ship</span><span class="marquee__dot"></span>
-          <span>Repeat</span><span class="marquee__dot"></span>
-        </div>
-        <div class="marquee__group" aria-hidden="true">
-          <span>Build</span><span class="marquee__dot"></span>
-          <span>Test</span><span class="marquee__dot"></span>
-          <span>Break</span><span class="marquee__dot"></span>
-          <span>Learn</span><span class="marquee__dot"></span>
-          <span>Ship</span><span class="marquee__dot"></span>
-          <span>Repeat</span><span class="marquee__dot"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section class="work" id="work">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title" data-split-lines>Work</h2>
-          <p class="section-side fade-up">Two things this portfolio is made of: the study, and the site that tells it.</p>
+          <div class="hero-meta reveal" style="--i:4">
+            <span class="pill"><span class="pill-dot" aria-hidden="true"></span> Always learning</span>
+            <span class="meta-item">Gatthaghar, Kathmandu</span>
+            <span class="meta-item meta-clock">NPT <span data-clock>—:—</span></span>
+          </div>
         </div>
 
-        <div class="stack">
-          <!-- Young Scientists Summit -->
-          <article class="card card--dark" id="yss">
-            <div class="card__inner">
-              <div class="card__text">
-                <div class="card__top"><span>01</span><span>Field study</span></div>
-                <h3>Young Scientists Summit</h3>
-                <p class="card__lede">A Grade 9 student took a real question to a national science summit — and ran the study behind it.</p>
-                <dl class="card__facts">
-                  <div><dt>Role</dt><dd>Young scientist</dd></div>
-                  <div><dt>Where</dt><dd>Kathmandu, Nepal</dd></div>
-                </dl>
-                <a href="#journey" class="u-link card__link">Read the story</a>
-              </div>
-              <a class="card__media" href="#journey" data-cursor="See" tabindex="-1">
-                <img src="assets/yss/yss-summit-1200.jpg" alt="Young Scientists Summit — field study photography" width="1200" height="900" loading="lazy" decoding="async" />
-              </a>
+        <div class="hero-visual reveal" style="--i:2">
+          <aside class="profile-card" data-tilt aria-label="Profile">
+            <svg class="profile-outline" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="profile-outline-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#d8f26b" />
+                  <stop offset="48%" stop-color="#ff6a3d" />
+                  <stop offset="100%" stop-color="#d8f26b" />
+                </linearGradient>
+              </defs>
+              <rect class="profile-outline-glow" pathLength="100" />
+              <rect class="profile-outline-beam" pathLength="100" />
+            </svg>
+
+            <div class="profile-head">
+              <span class="profile-kicker">Profile</span>
+              <span class="profile-year">2026</span>
             </div>
-          </article>
 
-          <!-- The portfolio itself -->
-          <article class="card" id="site">
-            <div class="card__inner">
-              <div class="card__text">
-                <div class="card__top"><span>02</span><span>In progress</span></div>
-                <h3>This portfolio</h3>
-                <p class="card__lede">The entire site you're reading was built by one Grade 9 student — HTML, CSS and JavaScript, from scratch, no templates.</p>
-                <dl class="card__facts">
-                  <div><dt>Role</dt><dd>Solo builder</dd></div>
-                  <div><dt>Stack</dt><dd>HTML · CSS · JS</dd></div>
-                </dl>
-                <a href="#contact" class="u-link card__link">Get in touch</a>
-              </div>
-              <div class="card__media card__media--type" data-cursor="A9" tabindex="-1">
-                <span class="card__type-num" aria-hidden="true">A9</span>
-              </div>
+            <div class="profile-main">
+              <p class="profile-name">
+                <span class="profile-first">Aashwin</span>
+                <span class="profile-last">Dhungana</span>
+              </p>
+              <p class="profile-intro">
+                Question-driven, hands-on, and usually in the middle of making
+                something.
+              </p>
             </div>
-          </article>
+
+            <dl class="profile-facts">
+              <div class="profile-fact">
+                <dt>School</dt>
+                <dd>CVM Secondary School</dd>
+              </div>
+              <div class="profile-fact">
+                <dt>Grade</dt>
+                <dd>Grade 9</dd>
+              </div>
+              <div class="profile-fact">
+                <dt>Based</dt>
+                <dd>Gatthaghar, Kathmandu</dd>
+              </div>
+            </dl>
+
+            <div class="profile-foot">
+              <span class="profile-tagline">Learning by making.</span>
+              <a class="profile-link" href="#about">More about me <span aria-hidden="true">↗</span></a>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- JOURNEY -->
-    <section class="journey" id="journey">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title" data-split-lines>Journey</h2>
-          <p class="section-side fade-up">Small steps, each one honest, each one leading to the next.</p>
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Technology</span><span class="mq-star">✦</span>
+          <span>Making</span><span class="mq-star">✦</span>
+          <span>Curiosity</span><span class="mq-star">✦</span>
+          <span>Ideas</span><span class="mq-star">✦</span>
+          <span>CVM Secondary School</span><span class="mq-star">✦</span>
+          <span>Kathmandu</span><span class="mq-star">✦</span>
+        </div>
+        <div class="marquee-group">
+          <span>Technology</span><span class="mq-star">✦</span>
+          <span>Making</span><span class="mq-star">✦</span>
+          <span>Curiosity</span><span class="mq-star">✦</span>
+          <span>Ideas</span><span class="mq-star">✦</span>
+          <span>CVM Secondary School</span><span class="mq-star">✦</span>
+          <span>Kathmandu</span><span class="mq-star">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-top reveal">
+          <p class="label"><span class="label-num">01</span> About me</p>
+          <p class="section-note">A short introduction — no buzzwords, just context.</p>
         </div>
 
-        <ol class="rows">
-          <li class="row">
-            <span class="row__n">01</span>
-            <h3>Started asking how things work</h3>
-            <p>Curiosity first. I wanted to know how the world fit together before I tried to change it.</p>
+        <div class="about-grid">
+          <div class="about-main">
+            <h2 class="section-title reveal" id="about-title">
+              The short version — I like <em>making things.</em>
+            </h2>
+
+            <div class="about-text reveal">
+              <p>
+                I'm <strong>Aashwin Dhungana</strong>, a Grade 9 student at
+                <strong>CVM Secondary School</strong> in Gatthaghar, Kathmandu. Away from
+                the syllabus, I'm usually sketching an idea, learning a new tool, or
+                chasing a question that takes longer than expected to answer.
+              </p>
+              <p>
+                I care about doing things properly: understanding the brief, trying a few
+                versions, and noticing the small details. This site is a record of that
+                process — the projects, the practice, and what I'm learning next.
+              </p>
+            </div>
+
+            <dl class="facts reveal">
+              <div class="fact">
+                <dt>School</dt>
+                <dd>CVM Secondary School</dd>
+              </div>
+              <div class="fact">
+                <dt>Location</dt>
+                <dd>Gatthaghar, Kathmandu, Nepal</dd>
+              </div>
+              <div class="fact">
+                <dt>Grade</dt>
+                <dd>Grade 9</dd>
+              </div>
+              <div class="fact">
+                <dt>Interests</dt>
+                <dd>Technology, making &amp; good questions</dd>
+              </div>
+            </dl>
+          </div>
+
+          <aside class="about-aside reveal" aria-label="Now — what I'm building, learning and exploring">
+            <figure class="polaroid">
+              <div class="polaroid-art">
+                <div class="polaroid-head">
+                  <span class="polaroid-kicker">Now</span>
+                  <span class="polaroid-hint">Grade 9</span>
+                </div>
+
+                <dl class="polaroid-list">
+                  <div><dt>Building</dt><dd>This portfolio</dd></div>
+                  <div><dt>Learning</dt><dd>HTML, CSS and JavaScript</dd></div>
+                  <div><dt>Exploring</dt><dd>AI tools — where they help, and where they don't</dd></div>
+                  <div><dt>Recently</dt><dd>A pollution study at the Young Scientists Summit</dd></div>
+                </dl>
+
+                <p class="polaroid-motto">
+                  <span class="polaroid-motto-star" aria-hidden="true">✦</span>
+                  <span class="polaroid-motto-line">Learn. Try. Improve. Repeat.</span>
+                  <span class="polaroid-motto-sign">— note to self</span>
+                </p>
+              </div>
+
+              <figcaption>
+                <span class="polaroid-name">Aashwin Dhungana</span>
+                <span class="polaroid-meta">CVM Secondary School</span>
+              </figcaption>
+            </figure>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOOLKIT ================= -->
+    <section class="section toolkit" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="container">
+        <div class="section-top reveal">
+          <p class="label"><span class="label-num">02</span> Toolkit</p>
+          <p class="section-note">A few things I keep coming back to.</p>
+        </div>
+
+        <div class="toolkit-head reveal">
+          <h2 class="section-title" id="toolkit-title">What I'm <em>exploring.</em></h2>
+          <p>
+            Not a list of claims — just areas I'm learning by trying, one small project at
+            a time.
+          </p>
+        </div>
+
+        <ul class="skills-grid">
+          <li class="skill-card reveal" style="--i:0">
+            <div class="skill-head">
+              <span class="skill-num">01</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3.2l1.7 4.9 4.9 1.7-4.9 1.7-1.7 4.9-1.7-4.9L5.4 9.8l4.9-1.7L12 3.2Z" /><path d="M18.6 15.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9Z" /></svg>
+              </span>
+            </div>
+            <h3>Exploring AI</h3>
+            <p>Testing how AI tools can help me research, draft and check my work — and where they fall short.</p>
+            <ul class="chip-row"><li>Experiments</li><li>Learning</li></ul>
           </li>
-          <li class="row">
-            <span class="row__n">02</span>
-            <h3>Taught myself to build</h3>
-            <p>HTML, CSS and JavaScript — the rough version came before I felt ready.</p>
+
+          <li class="skill-card reveal" style="--i:1">
+            <div class="skill-head">
+              <span class="skill-num">02</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m5 3 14 7-6 1.5L10 18 5 3Z" /><path d="m13 13 6 6" /></svg>
+              </span>
+            </div>
+            <h3>Research</h3>
+            <p>Following questions that don't have easy answers — reading, comparing and thinking them through.</p>
+            <ul class="chip-row"><li>Curiosity</li><li>Deep dives</li></ul>
           </li>
-          <li class="row">
-            <span class="row__n">03</span>
-            <h3>Began testing AI</h3>
-            <p>I didn't just adopt the tools. I wanted to know where they help and where they quietly don't.</p>
+
+          <li class="skill-card reveal" style="--i:2">
+            <div class="skill-head">
+              <span class="skill-num">03</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M9 3v18M3 9h18" /></svg>
+              </span>
+            </div>
+            <h3>Creative technology</h3>
+            <p>Learning HTML, CSS and JavaScript by building and fixing small things.</p>
+            <ul class="chip-row"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
           </li>
-          <li class="row">
-            <span class="row__n">04</span>
-            <h3>Ran it at the summit</h3>
-            <p>The pollution study went to the Young Scientists Summit in Kathmandu.</p>
+
+          <li class="skill-card reveal" style="--i:3">
+            <div class="skill-head">
+              <span class="skill-num">04</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 12c3-6 6 6 9 0s6 6 9 0" /></svg>
+              </span>
+            </div>
+            <h3>Problem solving</h3>
+            <p>Looking at a problem from more than one angle before choosing a way forward.</p>
+            <ul class="chip-row"><li>Ideas</li><li>Iteration</li></ul>
           </li>
-          <li class="row row--now">
-            <span class="row__n">05</span>
-            <h3>Built this portfolio</h3>
-            <p>Shipped the whole thing by hand — and kept it honest.</p>
+
+          <li class="skill-card reveal" style="--i:4">
+            <div class="skill-head">
+              <span class="skill-num">05</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 8v4l2.5 1.5" /></svg>
+              </span>
+            </div>
+            <h3>Collaboration</h3>
+            <p>Swapping ideas, giving feedback and figuring things out together.</p>
+            <ul class="chip-row"><li>Teamwork</li><li>Feedback</li></ul>
+          </li>
+
+          <li class="skill-card skill-card--feature reveal" style="--i:5">
+            <div class="skill-head">
+              <span class="skill-num">06</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" /></svg>
+              </span>
+            </div>
+            <h3>Curiosity</h3>
+            <p>The most useful tool: the willingness to start before you feel ready.</p>
+            <ul class="chip-row"><li>Always learning</li></ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= WORK ================= -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-top reveal">
+          <p class="label"><span class="label-num">03</span> Selected work</p>
+          <p class="section-note">One project, explored in depth.</p>
+        </div>
+
+        <div class="toolkit-head reveal">
+          <h2 class="section-title" id="work-title">Questions, ideas &amp; <em>things I've made.</em></h2>
+          <p>A closer look at the research project that shaped how I work.</p>
+        </div>
+
+        <article class="yss-feature reveal" aria-labelledby="yss-title">
+          <figure class="yss-media">
+            <img
+              src="assets/yss/yss-summit-800.jpg"
+              srcset="assets/yss/yss-summit-640.jpg 640w, assets/yss/yss-summit-800.jpg 800w, assets/yss/yss-summit-1200.jpg 1200w, assets/yss/yss-summit-1600.jpg 1600w"
+              sizes="(max-width: 680px) calc(100vw - 2.5rem), (max-width: 980px) 34vw, (min-width: 1240px) 445px, 37vw"
+              width="1600"
+              height="1733"
+              alt="Students and mentors gathered in front of Young Scientists Summit banners."
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <div class="yss-body">
+            <div class="yss-head">
+              <span class="yss-logo" aria-hidden="true">
+                <img src="assets/yss/yss-logo-96.png" width="96" height="96" alt="" loading="lazy" decoding="async" />
+              </span>
+              <p class="yss-eyebrow">Featured project</p>
+            </div>
+
+            <h3 class="yss-title" id="yss-title">Young Scientists <em>Summit</em></h3>
+            <p class="yss-lead">
+              A national platform that brings school science out of the classroom. I
+              worked with a mentor and a teammate on a pollution study — from first
+              question to final presentation.
+            </p>
+
+            <dl class="yss-facts">
+              <div><dt>Organiser</dt><dd>Nepal Polymer Institute</dd></div>
+              <div><dt>Participants</dt><dd>Grades VIII–XII, across Nepal</dd></div>
+              <div><dt>Format</dt><dd>Research project, poster &amp; five-minute talk</dd></div>
+            </dl>
+
+            <a class="yss-link" href="https://yss.nepalpolymer.org/" target="_blank" rel="noopener">
+              Visit the official site <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section class="section education" id="education" aria-labelledby="edu-title">
+      <div class="container edu-grid">
+        <div class="edu-intro">
+          <div class="section-top reveal">
+            <p class="label"><span class="label-num">04</span> Education</p>
+          </div>
+          <h2 class="section-title reveal" id="edu-title">Learning happens <em>everywhere.</em></h2>
+          <p class="edu-lead reveal">
+            School gives me the foundation. Everything else comes from following what
+            interests me.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li class="reveal" style="--i:0">
+            <span class="timeline-year">Present</span>
+            <div class="timeline-card">
+              <h3>CVM Secondary School</h3>
+              <p class="timeline-place">Grade 9 · Gatthaghar, Kathmandu, Nepal</p>
+              <p>
+                Learning across subjects and following the interests that grow outside the
+                syllabus.
+              </p>
+            </div>
+          </li>
+          <li class="reveal" style="--i:1">
+            <span class="timeline-year">Recent</span>
+            <div class="timeline-card">
+              <h3>Young Scientists Summit</h3>
+              <p class="timeline-place">Mentor-led research · With a teammate</p>
+              <p>
+                Worked with a mentor and a teammate on a long-form research project,
+                learning how to carry a question from start to finish.
+              </p>
+            </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- LAB -->
-    <section class="lab" id="lab">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title" data-split-lines>Lab</h2>
-          <p class="section-side fade-up">Where questions go to be tested properly.</p>
-        </div>
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-info">
+            <p class="label label--invert"><span class="label-num">05</span> Contact</p>
+            <h2 class="section-title contact-title" id="contact-title">
+              Let's <em>connect.</em>
+            </h2>
+            <p class="contact-lead">
+              Have an idea, a question, or just want to say hello? My inbox is open. I'm
+              based at CVM Secondary School in Gatthaghar, Kathmandu.
+            </p>
 
-        <div class="lab__grid">
-          <div class="lab__text">
-            <p class="lab__lede">
-              Every idea gets a rough version first, and every new tool gets the same careful question: does it actually help, or just feel like it might?
-            </p>
-            <p class="lab__body">
-              When I test AI, I watch for the moment it saves real time, and the moment it quietly makes things worse — then I write that down, because the honest answer matters more than the impressive one.
-            </p>
+            <div class="contact-email-row">
+              <span class="contact-email-label">Email</span>
+              <div class="contact-email">
+                <a class="contact-email-link" href="mailto:aspect.homosapien@gmail.com">aspect.homosapien@gmail.com</a>
+                <button class="copy-hint" id="copy-email" type="button" aria-label="Copy email address" data-email="aspect.homosapien@gmail.com">
+                  <span class="copy-hint-icon" aria-hidden="true">⧉</span>
+                  <span class="copy-hint-label">Copy</span>
+                  <span class="copy-hint-done" aria-hidden="true">Copied</span>
+                </button>
+              </div>
+            </div>
+            <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+
+            <div class="contact-meta">
+              <span>Gatthaghar, Kathmandu · Nepal</span>
+              <span class="contact-clock">Local time <span data-clock>—:—</span> NPT</span>
+            </div>
           </div>
-          <ol class="lab__principles">
-            <li><span>01</span>Start before I feel ready.</li>
-            <li><span>02</span>Make the rough version first.</li>
-            <li><span>03</span>Ask what's really being asked.</li>
-            <li><span>04</span>Fix one thing at a time.</li>
-          </ol>
+
+          <aside class="contact-card" aria-label="Where to find me">
+            <p class="contact-card-label">Find me at</p>
+            <p class="contact-card-school">CVM Secondary School</p>
+            <a class="contact-card-site" href="https://www.cvmschool.edu.np/" target="_blank" rel="noopener">
+              cvmschool.edu.np <span aria-hidden="true">↗</span>
+            </a>
+            <p class="contact-card-place">Gatthaghar, Kathmandu, Nepal</p>
+            <p class="contact-card-note">Grade 9 · 2026</p>
+          </aside>
         </div>
       </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact dark" id="contact">
-      <div class="wrap">
-        <p class="label">Contact</p>
-        <a href="mailto:aspect.homosapien@gmail.com" class="contact__big" data-cursor="DM me" data-magnetic>
-          <span class="line" data-split>Let's build</span>
-          <span class="line" data-split>something small.</span>
-        </a>
-        <div class="contact__links">
-          <a href="mailto:aspect.homosapien@gmail.com" class="pill pill--light" data-magnetic>
-            <span class="roll"><span>Say hello ↗</span><span aria-hidden="true">Say hello ↗</span></span>
-          </a>
-        </div>
-      </div>
-
-      <footer class="footer wrap">
-        <p>© <span id="year">2026</span> Aashwin Dhungana</p>
-        <p>Built at CVM Secondary School · Grade 9 · Kathmandu, Nepal</p>
-        <a href="#top" data-scroll class="u-link">Back to top ↑</a>
-      </footer>
     </section>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="script.js"></script>
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-wordmark" aria-hidden="true">AASHWIN<span>✦</span></p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Aashwin Dhungana. Made with curiosity &amp; code.</p>
+        <p class="footer-school">CVM Secondary School · Gatthaghar, Kathmandu</p>
+        <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
