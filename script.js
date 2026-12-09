@@ -27,78 +27,14 @@ try {
 }
 setTheme(savedTheme || root.dataset.theme || "light");
 
-function applyTheme(theme) {
-  setTheme(theme);
+themeButton.addEventListener("click", () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(next);
   try {
-    localStorage.setItem(THEME_KEY, theme);
+    localStorage.setItem(THEME_KEY, next);
   } catch {
     /* ignore */
   }
-}
-
-let themeTransitioning = false;
-
-themeButton.addEventListener("click", () => {
-  const next = root.dataset.theme === "dark" ? "light" : "dark";
-  const canAnimate =
-    typeof document.startViewTransition === "function" &&
-    !prefersReducedMotion &&
-    !themeTransitioning;
-
-  if (!canAnimate) {
-    if (!themeTransitioning) applyTheme(next);
-    return;
-  }
-
-  const rect = themeButton.getBoundingClientRect();
-  const x = rect.left + rect.width / 2;
-  const y = rect.top + rect.height / 2;
-  const radius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y)
-  );
-
-  themeTransitioning = true;
-  root.classList.add("theme-switching");
-
-  let transition;
-  try {
-    transition = document.startViewTransition(() => applyTheme(next));
-  } catch {
-    themeTransitioning = false;
-    root.classList.remove("theme-switching");
-    applyTheme(next);
-    return;
-  }
-
-  transition.ready
-    .then(() => {
-      root.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${radius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: 600,
-          easing: "cubic-bezier(0.65, 0, 0.35, 1)",
-          pseudoElement: "::view-transition-new(root)",
-        }
-      );
-    })
-    .catch(() => {
-      /* Skipped transitions still leave the theme applied. */
-    });
-
-  transition.finished
-    .finally(() => {
-      themeTransitioning = false;
-      root.classList.remove("theme-switching");
-    })
-    .catch(() => {
-      /* ignore */
-    });
 });
 
 /* =========================================================
@@ -121,8 +57,7 @@ function setMenu(open) {
 
   if (open) {
     lastFocused = document.activeElement;
-    const current = siteNav.querySelector(".nav-link.is-active");
-    const firstLink = current || siteNav.querySelector("a");
+    const firstLink = siteNav.querySelector("a");
     if (firstLink) firstLink.focus({ preventScroll: true });
   } else if (lastFocused) {
     lastFocused.focus({ preventScroll: true });
@@ -164,27 +99,6 @@ let scrollFrame = 0;
 let lastPercent = -1;
 let lastScrolled = null;
 let lastParallax = -1;
-let lastY = window.scrollY;
-let scrollDirection = 0;
-let headerHidden = false;
-let navRevealUntil = 0;
-const desktopHeader = window.matchMedia("(min-width: 881px)");
-
-function setHeaderHidden(hidden) {
-  if (hidden === headerHidden) return;
-  headerHidden = hidden;
-  siteHeader.classList.toggle("is-hidden", hidden);
-}
-
-function headerHasKeyboardFocus() {
-  const el = document.activeElement;
-  return (
-    !!el &&
-    typeof el.matches === "function" &&
-    siteHeader.contains(el) &&
-    el.matches(":focus-visible")
-  );
-}
 
 function measureScroll() {
   maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -206,26 +120,6 @@ function applyScroll() {
     lastScrolled = scrolled;
   }
 
-  /* Header: stay out of the way while reading downwards, return on
-     the first upward scroll. Sticky-header transforms are desktop
-     only; on mobile the nav panel itself is fixed to the viewport. */
-  if (y < lastY - 1) scrollDirection = -1;
-  else if (y > lastY + 1) scrollDirection = 1;
-  lastY = y;
-
-  if (
-    !desktopHeader.matches ||
-    document.body.classList.contains("menu-open") ||
-    headerHasKeyboardFocus() ||
-    performance.now() < navRevealUntil
-  ) {
-    setHeaderHidden(false);
-  } else if (y < 140 || scrollDirection < 0) {
-    setHeaderHidden(false);
-  } else if (scrollDirection > 0 && y > 220) {
-    setHeaderHidden(true);
-  }
-
   if (hero) {
     const parallax = !prefersReducedMotion && window.innerWidth > 960
       ? Math.min(y, 900)
@@ -244,20 +138,8 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 window.addEventListener("resize", () => {
   measureScroll();
-  if (!desktopHeader.matches) setHeaderHidden(false);
   onScroll();
 }, { passive: true });
-siteHeader.addEventListener("focusin", () => setHeaderHidden(false));
-
-/* An in-page jump should land with the header in place so the
-   scroll-padding offset is filled, not left as a blank strip. */
-document.addEventListener("click", (event) => {
-  const link = event.target.closest('a[href^="#"]');
-  if (!link) return;
-  navRevealUntil = performance.now() + 1200;
-  setHeaderHidden(false);
-});
-
 window.addEventListener("load", measureScroll);
 measureScroll();
 onScroll();
