@@ -123,7 +123,16 @@ function setMenu(open) {
     lastFocused = document.activeElement;
     const current = siteNav.querySelector(".nav-link.is-active");
     const firstLink = current || siteNav.querySelector("a");
-    if (firstLink) firstLink.focus({ preventScroll: true });
+    if (firstLink) {
+      /* Wait for the click's default focus action to finish before
+         moving focus into the panel; otherwise the toggle steals it
+         back and keyboard users stay outside the open menu. */
+      window.requestAnimationFrame(() => {
+        if (navToggle.getAttribute("aria-expanded") === "true") {
+          firstLink.focus({ preventScroll: true });
+        }
+      });
+    }
   } else if (lastFocused) {
     lastFocused.focus({ preventScroll: true });
   }
@@ -498,7 +507,7 @@ if (marquee && "IntersectionObserver" in window) {
 /* =========================================================
    Cursor-aware cards
    ========================================================= */
-const spotlightCards = document.querySelectorAll(".skill-card, .contact-card");
+const spotlightCards = document.querySelectorAll(".contact-card");
 
 if (finePointer && !prefersReducedMotion) {
   spotlightCards.forEach((card) => {
