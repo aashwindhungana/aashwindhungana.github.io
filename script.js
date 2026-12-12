@@ -703,6 +703,46 @@ if (copyButton) {
 }
 
 /* =========================================================
+   Toolkit tabs
+   ========================================================= */
+document.querySelectorAll("[data-tabs]").forEach((widget) => {
+  const tabList = widget.querySelector('[role="tablist"]');
+  if (!tabList) return;
+
+  const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+  if (!tabs.length) return;
+
+  const panels = new Map(
+    tabs.map((tab) => [tab, document.getElementById(tab.getAttribute("aria-controls"))])
+  );
+
+  const activate = (nextTab, moveFocus = false) => {
+    tabs.forEach((tab) => {
+      const selected = tab === nextTab;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panel = panels.get(tab);
+      if (panel) panel.hidden = !selected;
+    });
+    if (moveFocus) nextTab.focus();
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activate(tab));
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex = null;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = tabs.length - 1;
+      if (nextIndex === null) return;
+      event.preventDefault();
+      activate(tabs[nextIndex], true);
+    });
+  });
+});
+
+/* =========================================================
    Footer year
    ========================================================= */
 document.querySelector("#year").textContent = new Date().getFullYear();

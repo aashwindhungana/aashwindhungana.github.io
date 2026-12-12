@@ -55,8 +55,8 @@
       document.documentElement.dataset.theme = t;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=7" />
-  <script src="script.js?v=7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <script src="script.js?v=8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -274,123 +274,86 @@
           <p class="section-note">Practice, not proof.</p>
         </div>
 
-        <div class="method-head reveal">
-          <h2 class="section-title" id="toolkit-title">How I <em>keep learning.</em></h2>
-          <div class="method-lede">
-            <p>
-              Not a list of things I've mastered — a working loop I keep returning to,
-              in class and in projects.
-            </p>
-            <p class="method-loop">
-              <span aria-hidden="true">↺</span>
-              A loop, not a ladder. Most projects send me back to an earlier question.
-            </p>
-          </div>
+        <div class="toolkit-head reveal">
+          <h2 class="section-title" id="toolkit-title">The tabs I <em>keep open.</em></h2>
+          <p>What I use, what I'm practising, and what I still look up.</p>
         </div>
 
-        <ol class="method-index">
-          <li class="method-item method-item--ai reveal" style="--i:0">
-            <span class="method-num" aria-hidden="true">01</span>
-            <div class="method-body">
-              <div class="method-intro">
-                <p class="method-kicker">AI</p>
-                <h3>Using AI as a rough draft</h3>
-                <p class="method-text">
-                  I ask AI to explain, challenge, or draft a first version. Then I check
-                  its claims against a real source. The first answer is usually just a
-                  starting point.
-                </p>
-              </div>
-              <ol class="method-steps" aria-label="How I use AI">
-                <li><strong>Ask</strong><span>a specific question</span></li>
-                <li><strong>Check</strong><span>the claim against a real source</span></li>
-                <li><strong>Decide</strong><span>what I actually think</span></li>
-              </ol>
-            </div>
-            <ul class="method-tags" aria-label="Focus areas">
-              <li>Experiments</li>
-              <li>Verification</li>
-            </ul>
-          </li>
+        <div class="toolkit-tabs reveal" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Toolkit topics">
+            <button class="tab" id="tab-html" type="button" role="tab" aria-selected="true" aria-controls="panel-html" tabindex="0" aria-label="HTML and CSS">
+              <span class="tab-dot" aria-hidden="true"></span>
+              <span class="tab-label-full">HTML / CSS</span>
+              <span class="tab-label-short" aria-hidden="true">HTML/CSS</span>
+            </button>
+            <button class="tab" id="tab-js" type="button" role="tab" aria-selected="false" aria-controls="panel-js" tabindex="-1" aria-label="JavaScript">
+              <span class="tab-dot" aria-hidden="true"></span>
+              <span class="tab-label-full">JavaScript</span>
+              <span class="tab-label-short" aria-hidden="true">JS</span>
+            </button>
+            <button class="tab" id="tab-ai" type="button" role="tab" aria-selected="false" aria-controls="panel-ai" tabindex="-1">
+              <span class="tab-dot" aria-hidden="true"></span>
+              AI
+            </button>
+            <button class="tab" id="tab-research" type="button" role="tab" aria-selected="false" aria-controls="panel-research" tabindex="-1">
+              <span class="tab-dot" aria-hidden="true"></span>
+              Research
+            </button>
+            <button class="tab" id="tab-next" type="button" role="tab" aria-selected="false" aria-controls="panel-next" tabindex="-1">
+              <span class="tab-dot" aria-hidden="true"></span>
+              ?
+            </button>
+          </div>
 
-          <li class="method-item reveal" style="--i:1">
-            <span class="method-num" aria-hidden="true">02</span>
-            <div class="method-body">
-              <p class="method-kicker">Research</p>
-              <h3>Following the question further</h3>
-              <p class="method-text">
-                I try to read past the first answer, compare sources, and take notes until
-                I can explain the idea in my own words.
+          <div class="tab-panels">
+            <div class="tab-panel" id="panel-html" role="tabpanel" aria-labelledby="tab-html" tabindex="0">
+              <h3>Building pages, mostly by fixing them.</h3>
+              <p>
+                I can put a small page together from scratch. I still look up layout
+                details, and I break things often enough that fixing them has become part
+                of the process.
               </p>
+              <p class="tab-question"><span>Open question</span> Why is centering still hard?</p>
             </div>
-            <ul class="method-tags" aria-label="Focus areas">
-              <li>Curiosity</li>
-              <li>Deep dives</li>
-            </ul>
-          </li>
 
-          <li class="method-item reveal" style="--i:2">
-            <span class="method-num" aria-hidden="true">03</span>
-            <div class="method-body">
-              <p class="method-kicker">Making</p>
-              <h3>Building small, fixing often</h3>
-              <p class="method-text">
-                I'm learning HTML, CSS, and JavaScript by making small pages, then fixing
-                what breaks.
+            <div class="tab-panel" id="panel-js" role="tabpanel" aria-labelledby="tab-js" tabindex="0" hidden>
+              <h3>Making small things work.</h3>
+              <p>
+                I can write the JavaScript for simple interactions. I'm learning to keep it
+                readable instead of just getting it to run.
               </p>
+              <p class="tab-question"><span>Open question</span> When is the code simple enough?</p>
             </div>
-            <ul class="method-tags" aria-label="Focus areas">
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-            </ul>
-          </li>
 
-          <li class="method-item reveal" style="--i:3">
-            <span class="method-num" aria-hidden="true">04</span>
-            <div class="method-body">
-              <p class="method-kicker">Problems</p>
-              <h3>Making the problem smaller</h3>
-              <p class="method-text">
-                When something feels too big, I try to split it into questions I can
-                answer and test one at a time.
+            <div class="tab-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" tabindex="0" hidden>
+              <h3>A first draft, not a final answer.</h3>
+              <p>
+                I use AI to explain an idea or suggest a starting point. I check its claims
+                against a real source before I rely on them.
               </p>
+              <p class="tab-question"><span>Open question</span> When should I trust a summary?</p>
             </div>
-            <ul class="method-tags" aria-label="Focus areas">
-              <li>Ideas</li>
-              <li>Iteration</li>
-            </ul>
-          </li>
 
-          <li class="method-item reveal" style="--i:4">
-            <span class="method-num" aria-hidden="true">05</span>
-            <div class="method-body">
-              <p class="method-kicker">People</p>
-              <h3>Thinking out loud, together</h3>
-              <p class="method-text">
-                I share half-finished ideas, listen for what I've missed, and try to make
-                the next version clearer.
+            <div class="tab-panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0" hidden>
+              <h3>One project, and what it taught me.</h3>
+              <p>
+                The pollution study I worked on at the Young Scientists Summit taught me to
+                compare sources and work with a mentor and a teammate. I'm still learning
+                how to turn research into something useful.
               </p>
+              <p class="tab-question"><span>Open question</span> When is the research done?</p>
             </div>
-            <ul class="method-tags" aria-label="Focus areas">
-              <li>Teamwork</li>
-              <li>Feedback</li>
-            </ul>
-          </li>
 
-          <li class="method-item method-item--close reveal" style="--i:5">
-            <span class="method-num" aria-hidden="true">06</span>
-            <div class="method-body">
-              <p class="method-kicker">Curiosity</p>
-              <h3>Starting before I <em>feel ready.</em></h3>
-              <p class="method-text">
-                The part I'm still practising: beginning with an unfinished question, and
-                staying with it when the first answer isn't enough.
+            <div class="tab-panel" id="panel-next" role="tabpanel" aria-labelledby="tab-next" tabindex="0" hidden>
+              <h3>The tab I haven't opened yet.</h3>
+              <p>
+                There's always something I don't know I'm missing. That's usually where the
+                next project starts.
               </p>
+              <p class="tab-question"><span>Open question</span> What should I look up next?</p>
             </div>
-            <span class="method-loop-mark" aria-hidden="true">↺</span>
-          </li>
-        </ol>
+          </div>
+        </div>
       </div>
     </section>
 
